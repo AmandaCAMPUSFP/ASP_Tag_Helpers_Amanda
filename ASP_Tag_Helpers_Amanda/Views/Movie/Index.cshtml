@@ -1,0 +1,36 @@
+﻿@model IEnumerable<ASP_Tag_Helpers_Amanda.Models.Movie>
+
+<h2>Listado de Películas</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Fecha de Estreno</th>
+            <th>Precio</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.Any())
+        {
+            <tr>
+                <td colspan="4" class="text-center">No hay películas registradas.</td>
+            </tr>
+        }
+        else
+        {
+            foreach (var movie in Model)
+            {
+                <tr>
+                    <td>@movie.ID</td>
+                    <td>@movie.Title</td>
+                    <td>@movie.ReleaseDate.ToString("yyyy-MM-dd")</td>
+                    <td>@movie.Price.ToString("C")</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create" class="btn btn-success">Crear Nueva Película</a>
